@@ -1,59 +1,41 @@
-# MeuProjeto
+CRIAR O PROJETO:
+npx @angular/cli@21 new meu-projeto
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.12.
+cd meu-projeto
 
-## Development server
+code .
 
-To start a local development server, run:
+--------------
+DEPOIS DE CRIAR O PROJETO:
 
-```bash
-ng serve
-```
+git add .
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+git commit -m "base do projeto."
 
-## Code scaffolding
+git branch
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+git push -u origin 6-angular-api
 
-```bash
-ng generate component component-name
-```
+--------------
+INSTALAR NO PROJETO:
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+npm i -D json-server
 
-```bash
-ng generate --help
-```
+-------------
+NO ARQUIVO PACKAGE.JSON:
+"api": "json-server db.json --port 3001"
 
-## Building
+------------
+COMANDOS ANGULAR:
+npx ng g c components/cabecalho
+npx ng g c components/rodape
+npx ng g c pages/home
+npx ng g c pages/clientes
+npx ng g c pages/cadastar
 
-To build the project run:
+npx ng g s services/cliente --type=service
+npx ng g interface models/cliente
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+EXECUTAR O PROJETO:
+npm run api
+npm run start
