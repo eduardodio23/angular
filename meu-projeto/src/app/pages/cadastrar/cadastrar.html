@@ -1,0 +1,46 @@
+<section>
+    <div>
+        <h1>Cadastro de Clientes</h1>
+        <p>Preencha os dados abaixo para cadastrar um novo cliente.</p>
+    </div>
+
+    <form (ngSubmit)="cadastrarCliente()">
+        <label for="nome">Nome completo</label>
+        <input
+            id="nome"
+            name="nome"
+            type="text"
+            [ngModel]="nome()"
+            (ngModelChange)="nome.set($event)"
+            required
+        />
+        <label for="email">Email</label>
+        <input
+            id="email"
+            name="email"
+            type="email"
+            [ngModel]="email()"
+            (ngModelChange)="email.set($event)"
+        />
+        <label for="telefone">Telefone</label>
+        <input
+            id="telefone"
+            name="telefone"
+            type="text"
+            [ngModel]="telefone()"
+            (ngModelChange)="telefone.set($event)"
+            required
+        />
+
+        <button type="submit">Cadastrar Cliente</button>
+
+        @if (mensagem()) {
+            <p role="status">{{ mensagem() }}</p>
+        }
+
+        @if (erro()) {
+            <p role="alert">{{ erro() }}</p>
+        }
+
+    </form>
+</section>
