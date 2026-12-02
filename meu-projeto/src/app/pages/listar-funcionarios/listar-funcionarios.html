@@ -1,0 +1,27 @@
+<div>
+  <h1>Funcionários cadastrados</h1>
+  <p>Consulte os funcionários cadastrados em nosso sistema.</p>
+</div>
+
+@if (carregando()) {
+  <p role="status">Carregando funcionários...</p>
+} @else if (erro()) {
+  <p role="alert">{{ erro() }}</p>
+} @else if (funcionarios().length === 0) {
+  <p role="status">Nenhum funcionário cadastrado.</p>
+} @else {
+<div class="lista-funcionarios">
+  @for (funcionario of funcionarios(); track funcionario.id ?? funcionario.cpf) {
+    <ul>
+      <li>
+        <strong>{{ funcionario.nome }}</strong>
+        <div>{{ funcionario.email }}</div>
+        <div>CPF: {{ funcionario.cpf }}</div>
+        <div>Setor: {{ funcionario.setor }}</div>
+        <div>Cargo: {{ funcionario.cargo }}</div>
+        <div>{{ funcionario.endereco }}</div>
+      </li>
+    </ul>
+  }
+</div>
+}
